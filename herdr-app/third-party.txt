@@ -1,0 +1,5 @@
+# name | repo | pinned commit
+herdrmon        https://github.com/rbobillot/herdrmon.git                  2c6c06fb6619c4b6243d5faec99e38611a0008b3
+minimal-frost   https://github.com/denizeroglu/herdr-minimal-frost.git     83b1d8023f3f55a5e2df4eb7674489f0c2d32d7f
+powertools      https://github.com/stefanoginella/herdr-powertools.git     2905ddac1f0cd9d98af061bb5db2b0e5f8addae6
+t3              https://github.com/JinJieBeWater/herdr-t3.git              2b762d42f7089a9258f2e19107dbd135a093b59f

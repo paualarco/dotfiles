@@ -1,0 +1,1 @@
+{"place": "right", "size": 320, "palette": [{"title": "Toggle stats panel", "command": "layout.toggle", "args": {"id": "stats"}, "words": "stats usage hide show"}]}

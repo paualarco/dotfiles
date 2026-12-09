@@ -294,11 +294,24 @@
         {
           "id": "work-top",
           "type": "row",
+          "children": [],
           "size": {
             "px": 8
           },
-          "window_drag": true,
-          "children": []
+          "window_drag": true
+        },
+        {
+          "id": "stats",
+          "type": "block",
+          "content": {
+            "mod": "stats",
+            "props": {
+              "compact": true
+            }
+          },
+          "size": {
+            "px": 30
+          }
         },
         {
           "id": "work-body",
@@ -442,5 +455,8 @@
     12,
     16
   ],
-  "preview": "mods/sheet-tabs/preview.svg"
+  "preview": "mods/sheet-tabs/preview.svg",
+  "link_handlers": [
+    "editor-links"
+  ]
 }
