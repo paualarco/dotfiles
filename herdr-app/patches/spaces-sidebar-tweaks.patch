@@ -1,5 +1,27 @@
---- a/mods/spaces-sidebar/main.js	2026-12-09 16:46:09
-+++ b/mods/spaces-sidebar/main.js	2026-12-09 16:46:09
+diff --color -ru a/mods/spaces-sidebar/colors.js b/mods/spaces-sidebar/colors.js
+--- a/mods/spaces-sidebar/colors.js
++++ b/mods/spaces-sidebar/colors.js
+@@ -20,8 +20,15 @@
+ export const lettersOn = () => layoutOptions().space_marks !== "color";
+ 
+ // A space's color: a letter's square takes the strong one, a dot the theme's own color (as sheet-side).
++// Softer palette: every color is blended toward Catppuccin's text color, so strong hues read as pastels.
++const SOFT = 0.4, SOFT_TO = [0xcd, 0xd6, 0xf4];
++function soften(hex) {
++  const n = parseInt(hex.slice(1), 16), ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
++  return "#" + ch.map((v, i) => Math.round(v * (1 - SOFT) + SOFT_TO[i] * SOFT).toString(16).padStart(2, "0")).join("");
++}
+ export function markFill(t, color, letters) {
+   const c = color ?? DEFAULT_COLOR;
+-  if (/^#[0-9a-f]{6}$/i.test(c)) return c;
+-  return letters ? (MARK[c] ?? t[c] ?? MARK[DEFAULT_COLOR]) : (t[c] ?? t[DEFAULT_COLOR]);
++  if (/^#[0-9a-f]{6}$/i.test(c)) return soften(c);
++  const raw = letters ? (MARK[c] ?? t[c] ?? MARK[DEFAULT_COLOR]) : (t[c] ?? t[DEFAULT_COLOR]);
++  return /^#[0-9a-f]{6}$/i.test(raw) ? soften(raw) : raw;
+ }
+diff --color -ru a/mods/spaces-sidebar/main.js b/mods/spaces-sidebar/main.js
+--- a/mods/spaces-sidebar/main.js
++++ b/mods/spaces-sidebar/main.js
 @@ -91,6 +91,20 @@
  }
  
@@ -64,3 +86,12 @@
    }
  
    // Space marks "letter": the colored square with the space's first letter, or its leading emoji.
+@@ -1158,7 +1181,7 @@
+   // `badge`: the agent count, set beside the dot's top right (see sessionBadge).
+   dotMark(emoji, fill, badge) {
+     return h_flex().relative().w(15).h(18).flex_none().items_center().justify_center()
+-      .child(emoji ? div().text_size(13).child(emoji) : div().size(12).rounded(4).bg(fill))
++      .child(emoji ? div().text_size(13).child(emoji) : div().size(8).rounded(4).bg(fill).opacity(0.55))
+       .when(Boolean(badge), (el) => el.child(badge));
+   }
+ 

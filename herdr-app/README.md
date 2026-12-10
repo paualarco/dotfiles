@@ -10,8 +10,8 @@ Own config (tracked here):
 - `mods/stats/`: the stats strip (tokens, messages, git stats)
 
 Third-party layouts are not vendored. `third-party.txt` pins the repo and commit of each:
-herdrmon, minimal-frost, herdr-powertools, herdr-t3. `patches/spaces-sidebar-task-titles.patch`
-changes Powertools' spaces list to show each session's summary as the title and the space name below it.
+herdrmon, minimal-frost, herdr-powertools, herdr-t3. `patches/spaces-sidebar-tweaks.patch`
+changes Powertools' spaces list: each session's summary is the title with the space name below it, and the space dots are smaller and softer.
 
 ## Install
 

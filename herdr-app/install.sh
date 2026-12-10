@@ -31,8 +31,8 @@ grep -v '^#' "$here/third-party.txt" | while read -r name repo commit; do
       cp -Rn "$d"/mods/* "$H/mods/"; cp -n "$d"/layouts/* "$H/layouts/"; cp -n "$d"/themes/* "$H/themes/" ;;
     powertools)
       cp -Rn "$d"/packages/*/mods/* "$H/mods/"; cp -n "$d/layouts/herdr-powertools.json" "$H/layouts/"
-      # task titles under each space, session summary as the title
-      (cd "$H" && patch -p1 -N < "$here/patches/spaces-sidebar-task-titles.patch") || true ;;
+      # session summary as each space title, softer and smaller space dots
+      (cd "$H" && patch -p1 -N < "$here/patches/spaces-sidebar-tweaks.patch") || true ;;
     t3)
       cp -Rn "$d"/mods/t3-* "$H/mods/"; cp -n "$d"/layouts/herdr-t3.* "$H/layouts/" ;;
   esac
